@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="Matemática Básica — Prática completa dos Dias 1 a 7">
+<title>Matemática Básica • Prática • Dias 1 a 7</title>
+<style>
+:root{--primary:#123c69;--secondary:#1f7a8c;--accent:#f4b942;--light:#f4f7fb;--dark:#17202a;--muted:#667085;--green:#16803c;--green-bg:#eaf7ee;--red:#c62828;--red-bg:#fdecec;--shadow:0 8px 24px rgba(18,60,105,.10);--radius:18px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--light);color:var(--dark);line-height:1.6}
+header{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;padding:28px 16px 34px}
+.header-inner{max-width:980px;margin:auto}
+.brand{font-weight:800;letter-spacing:.5px;font-size:1.05rem}
+header h1{font-size:clamp(1.8rem,5vw,3rem);line-height:1.15;margin:12px 0 8px}
+header p{margin:0;opacity:.95}
+.progress-wrap{margin-top:22px;background:rgba(255,255,255,.2);border-radius:99px;height:10px;overflow:hidden}
+.progress{width:0;height:100%;background:var(--accent);border-radius:99px;transition:width .5s ease}
+nav{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #e5e7eb;overflow-x:auto;white-space:nowrap}
+nav .nav-inner{max-width:980px;margin:auto;display:flex}
+nav a{display:inline-block;padding:12px 14px;color:var(--primary);text-decoration:none;font-weight:700;font-size:.9rem}
+nav a.done::after{content:" ✓";color:var(--green);font-weight:800}
+main{max-width:980px;margin:auto;padding:20px 14px 50px}
+.card{background:#fff;border-radius:var(--radius);padding:22px;margin:18px 0;box-shadow:var(--shadow)}
+.card h2{color:var(--primary);margin-top:0;font-size:1.45rem}
+.card h3{color:var(--secondary);margin-bottom:8px}
+.badge{display:inline-block;background:#e8f2fb;color:var(--primary);padding:5px 10px;border-radius:999px;font-size:.8rem;font-weight:800}
+.goal-list{padding-left:20px}.goal-list li{margin:7px 0}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:420px}
+th,td{padding:12px;border-bottom:1px solid #e8ebef;text-align:left}
+th{background:#eef4fa;color:var(--primary)}
+.example{background:#f8fafc;border-left:5px solid var(--secondary);padding:13px 15px;margin:12px 0;border-radius:8px}
+.example-audio{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.audio-btn{background:#eaf0f6;border:1px solid #d0d9e6;border-radius:30px;padding:4px 12px;font-size:.75rem;font-weight:700;color:var(--primary);cursor:pointer;display:inline-flex;align-items:center;gap:4px;transition:.15s}
+.audio-btn:hover{background:#d0d9e6}
+.audio-btn.playing{background:var(--secondary);color:#fff;border-color:var(--secondary)}
+.en{font-weight:700;color:var(--primary)}
+.pt{color:var(--muted)}
+.tip{background:#fff8e7;border-left:5px solid var(--accent);padding:14px;border-radius:8px;margin-top:14px}
+.exercise{border:1px solid #e3e8ef;border-radius:14px;padding:16px;margin:14px 0}
+input[type=text],textarea{width:100%;padding:12px;border:1px solid #ccd5df;border-radius:10px;font:inherit;background:#fff;color:var(--dark)}
+textarea{min-height:90px;resize:vertical;margin-bottom:8px}
+button{border:0;border-radius:12px;padding:12px 17px;background:var(--primary);color:#fff;font-weight:800;cursor:pointer;font-size:1rem}
+button:hover{filter:brightness(1.08)}
+button.secondary{background:var(--secondary)}
+button.light{background:#eaf0f6;color:var(--primary)}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.feedback{margin-top:10px;padding:11px;border-radius:10px;font-weight:700;display:none}
+.feedback.correct{display:block;background:var(--green-bg);color:var(--green)}
+.feedback.wrong{display:block;background:var(--red-bg);color:var(--red)}
+.option{display:block;width:100%;text-align:left;margin:8px 0;background:#f5f7fa;color:var(--dark);border:1px solid #dce2e9}
+.option.correct{background:var(--green-bg);border-color:#9ed7ae;color:var(--green)}
+.option.wrong{background:var(--red-bg);border-color:#efaaaa;color:var(--red)}
+.option:disabled{cursor:default;opacity:1}
+.score{text-align:center;background:#eef4fa;border-radius:16px;padding:20px;margin-top:20px}
+.score strong{font-size:2.2rem;color:var(--primary)}
+.audio-box{text-align:center;background:#f5f8fb;border-radius:15px;padding:20px}
+#transcript{display:none;margin-top:15px;text-align:left}
+footer{text-align:center;margin-top:30px;padding:28px 15px;color:#777;background:#fff;border-top:1px solid #e5e7eb}
+footer .copyright{font-weight:700}
+.small{font-size:.88rem;color:var(--muted)}
+.hidden{display:none}
+.concept-card{border:1px solid #e3e8ef;border-radius:16px;padding:18px;margin:16px 0;background:linear-gradient(135deg,#f8fafc,#fff)}
+.concept-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.concept-title{font-weight:800;color:var(--primary);font-size:1.05rem}
+.concept-level{background:#e8f2fb;color:var(--primary);padding:3px 10px;border-radius:999px;font-size:.72rem;font-weight:800;letter-spacing:.5px}
+.concept-question{font-weight:700;margin:8px 0}
+.concept-answer{background:#f0f9ff;border-left:4px solid var(--primary);padding:12px 14px;border-radius:8px;margin:10px 0;color:#0c4a6e}
+.concept-example{background:#f8fafc;border-radius:8px;padding:10px 12px;margin:8px 0;font-size:.92rem}
+.concept-example strong{color:var(--primary)}
+.steps{background:#fff;border:1px dashed #b9c6d6;border-radius:8px;padding:10px 12px;margin:8px 0;font-family:Consolas,Menlo,monospace;font-size:.9rem;white-space:pre-wrap;line-height:1.5}
+.rq-vocab{margin-top:12px;padding-top:10px;border-top:1px dashed #d0d9e6;font-size:.88rem;color:var(--muted)}
+.rq-vocab strong{color:var(--primary)}
+.vocab-audio{display:inline-flex;align-items:center;gap:4px;background:#eaf0f6;border:1px solid #d0d9e6;border-radius:20px;padding:3px 10px;margin:3px 4px 3px 0;font-size:.78rem;font-weight:600;color:var(--primary);cursor:pointer}
+.vocab-audio:hover{background:#d0d9e6}
+@media(max-width:600px){header{padding-top:23px}.card{padding:18px;margin:14px 0}nav a{padding:11px 12px;font-size:.82rem}button{width:100%;margin-top:5px}.audio-btn{width:auto;margin-top:0}}
+@media(prefers-color-scheme:dark){:root{--light:#0f1722;--dark:#e6edf5;--muted:#9fb0c3;--primary:#8cc2f2;--secondary:#5fc0d3;--green:#6fd08c;--green-bg:#12301d;--red:#ff8a8a;--red-bg:#3a1717;--shadow:0 8px 24px rgba(0,0,0,.4)}
+header{background:linear-gradient(135deg,#123c69,#1f7a8c)}header h1,header p,.brand{color:#fff}
+.card,nav,footer,.concept-card,input[type=text],textarea{background:#17212e;border-color:#2a3a4d}
+th{background:#1d2b3b}.example,.concept-example,.steps{background:#111b27}.tip{background:#2b2514}.concept-answer{background:#14283a;color:#cfe6f7}
+.option,.audio-btn,.vocab-audio,button.light,.badge,.concept-level{background:#1f2e40;border-color:#2f4259;color:var(--primary)}.score,.audio-box{background:#1b2837}
+nav{border-color:#2a3a4d}.exercise,.concept-card{border-color:#2a3a4d}.option.correct{background:var(--green-bg)}.option.wrong{background:var(--red-bg)}}
+</style>
+</head>
+<body>
+<header><div class="header-inner">
+<div class="brand">Matemática Básica • Tutor Particular</div>
+<h1>Prática — Dias 1 a 7</h1>
+<p>Adição · Subtração · Multiplicação · Divisão · Números Negativos e Ordem das Contas · Frações · Somar e Subtrair Frações</p>
+<div class="progress-wrap" aria-label="Progresso"><div class="progress" id="globalProgress"></div></div>
+<p class="small" style="color:#fff;margin-top:8px"><span id="progressLabel">0</span>% concluído • Semanas 1 e 2 (início)</p>
+</div></header>
+<nav aria-label="Navegação"><div class="nav-inner" id="navInner"></div></nav>
+<main>
+<section class="card" id="objetivos">
+<span class="badge">DIAS 1–7 • DO ZERO</span>
+<h2>🎯 Objetivos da prática</h2>
+<p>Revisão completa de tudo o que vimos, com <strong>cada conta mostrada passo a passo</strong>. Ao final, você deverá ser capaz de:</p>
+<ul class="goal-list">
+<li><strong>Somar</strong> e <strong>subtrair</strong> com “vai um” e “pedir emprestado” (Dias 1 e 2).</li>
+<li><strong>Multiplicar</strong> e <strong>dividir</strong>, com resto e prova real (Dias 3 e 4).</li>
+<li>Usar <strong>números negativos</strong> e a <strong>ordem das contas</strong> (Dia 5).</li>
+<li>Entender <strong>frações</strong> e <strong>frações equivalentes</strong> (Dia 6).</li>
+<li><strong>Somar e subtrair frações</strong> com denominadores iguais e diferentes (Dia 7).</li>
+</ul>
+<div class="tip"><strong>💡 Como usar:</strong> responda cada exercício, clique em <strong>Verificar</strong> e o passo a passo aparece. Use os botões 🔊 para ouvir. Pode digitar só o resultado (ex.: 13, -10 ou 3/4).</div>
+</section>
+<div id="days"></div>
+<section class="card" id="ouvir">
+<h2>🎧 Ouvir e Resolver — Um dia no mercado</h2>
+<p>Ouça o texto e resolva. Aqui entram soma, subtração, multiplicação, ordem das contas e frações juntas.</p>
+<div class="audio-box">
+<button onclick="speakStory()">🔊 Ouvir o problema</button>
+<button class="light" onclick="toggleTranscript()">📄 Mostrar / ocultar texto</button>
+<div id="transcript" class="example"><div class="pt" id="storyText"></div></div>
+</div>
+<div class="exercise" id="storyEx"><h3>Perguntas</h3></div>
+</section>
+<section class="card" id="quiz">
+<h2>🎮 Quiz Interativo — Dias 1 a 7</h2>
+<p>10 questões misturando tudo. O feedback aparece na hora, com o passo a passo. <em>As questões são embaralhadas a cada tentativa.</em></p>
+<div id="quizContainer"></div>
+<div class="score"><div>SUA PONTUAÇÃO</div><strong id="score">0 / 10</strong><p id="scoreMessage">Complete o quiz para ver seu resultado.</p><button class="light" onclick="restartQuiz()">🔄 Reiniciar Quiz</button></div>
+</section>
+<section class="card">
+<h2>🏁 Desafio Final</h2>
+<p>Sem olhar o conteúdo, resolva no papel, <strong>uma linha por passo</strong>:</p>
+<div class="example"><strong>1.</strong> 305 − 148 = ?<br><strong>2.</strong> 7 × 135 = ?<br><strong>3.</strong> 156 ÷ 6 = ?<br><strong>4.</strong> (10 − 4) × 3 − 20 = ?<br><strong>5.</strong> 2/3 − 1/6 = ? (simplifique)</div>
+<p class="small">Objetivo: resolver as 5 contas em 5 minutos e conferir com a prova real.</p>
+</section>
+</main>
+<footer>Matemática Básica • Cronograma de 20 dias • Dias 1 a 7<br><span class="copyright">Prática modelada na aula interativa de referência</span></footer>
+<script>
+const D=[
+{id:'d1',n:1,w:'SEMANA 1',t:'Adição',e:'➕',
+ponte:'Você coloca no carrinho arroz de R$ 15 e feijão de R$ 8. Quanto vai pagar? Você juntou os valores: isso é somar.',
+c:[
+{t:'Somar é juntar',l:'BÁSICO',q:'Por onde começamos uma soma de números grandes?',o:['Pela direita (unidades)','Pela esquerda','Pelo meio'],r:'Some de trás para frente: primeiro unidades, depois dezenas, depois centenas.',s:`R$ 15 + R$ 8
+  15
++  8
+----
+Unidades: 5 + 8 = 13 → escrevo 3, vai 1
+Dezenas: 1 + 1 (que veio) = 2
+Resposta: R$ 23`,a:'Você coloca no carrinho arroz de 15 reais e feijão de 8 reais. Somando, dá 23 reais.',v:[['unidades','casa da direita'],['dezenas','grupos de 10'],['soma','juntar valores']]},
+{t:'O “vai um”',l:'BÁSICO',q:'Quando acontece o “vai um”?',o:['Quando a soma da coluna passa de 9','Quando a soma dá zero','Em toda soma'],r:'Se a coluna passa de 9, escrevo só a unidade e o 1 vai para a coluna ao lado (10 unidades viram 1 dezena).',s:`R$ 245 + R$ 178
+  245
++ 178
+-----
+Unidades: 5 + 8 = 13 → escrevo 3, vai 1
+Dezenas: 4 + 7 + 1 = 12 → escrevo 2, vai 1
+Centenas: 2 + 1 + 1 = 4
+Resposta: R$ 423`,a:'O vai um acontece quando a soma de uma coluna passa de nove.',v:[['vai um','o 1 que sobra vai para a coluna do lado']]}],
+x:[
+{q:'Você comprou um pão de R$ 7 e um leite de R$ 6. Quanto gastou?',a:[[13]],s:`7 + 6 = 13
+6 + 7 passa de 9 → 3 unidades e 1 dezena
+Resposta: R$ 13`},
+{q:'Macarrão de R$ 28 + molho de R$ 19. Quanto no total?',a:[[47]],s:`  28
++ 19
+----
+Unidades: 8 + 9 = 17 → escrevo 7, vai 1
+Dezenas: 2 + 1 + 1 = 4
+Resposta: R$ 47`},
+{q:'Na feira: frutas R$ 126, verduras R$ 87 e queijo R$ 45. Quanto no total?',a:[[258]],s:`1ª soma: 87 + 45
+Unidades: 7 + 5 = 12 → escrevo 2, vai 1
+Dezenas: 8 + 4 + 1 = 13 → escrevo 3, vai 1
+Centenas: sobrou 1 → 132
+2ª soma: 132 + 126
+Unidades: 2 + 6 = 8
+Dezenas: 3 + 2 = 5
+Centenas: 1 + 1 = 2 → 258
+Resposta: R$ 258`}],
+p:'Somar é juntar: comece pela direita e, se a coluna passar de 9, o 1 que sobra vai para a coluna do lado.'},
+{id:'d2',n:2,w:'SEMANA 1',t:'Subtração',e:'➖',
+ponte:'Você paga uma compra de R$ 32 com uma nota de R$ 50. Quanto de troco? Você tirou o valor da compra do que entregou: isso é subtrair.',
+c:[
+{t:'Tirar e comparar',l:'BÁSICO',q:'Qual conta calcula o troco de R$ 50 numa compra de R$ 32?',o:['50 − 32','50 + 32','32 − 50'],r:'Subtrair é tirar uma parte do total ou descobrir a diferença. Também começamos pela direita.',s:`R$ 58 − R$ 23
+  58
+- 23
+----
+Unidades: 8 − 3 = 5
+Dezenas: 5 − 2 = 3
+Resposta: R$ 35`,a:'Subtrair é tirar uma parte do total, como no troco.',v:[['troco','o que o caixa devolve'],['diferença','quanto um valor passa do outro']]},
+{t:'Pedir emprestado',l:'BÁSICO',q:'Quando precisamos pedir emprestado?',o:['Quando o número de cima é menor que o de baixo na coluna','Quando os números são iguais','Nunca precisamos'],r:'Pegue 1 da coluna vizinha: ele vale 10 na coluna atual. Confira com a prova real (somar o resultado ao que tirou).',s:`R$ 50 − R$ 32
+Unidades: 0 − 2? Não dá. Peço 1 dezena = 10 unidades
+10 − 2 = 8
+Dezenas: o 5 virou 4 → 4 − 3 = 1
+Resposta: R$ 18
+Prova real: 18 + 32 = 50 ✓`,a:'Quando não dá para tirar, pedimos emprestado uma unidade da coluna vizinha, que vale dez.',v:[['prova real','somar o resultado ao que tirou']]}],
+x:[
+{q:'Você tinha R$ 45 e comprou um lanche de R$ 12. Quanto sobrou?',a:[[33]],s:`  45
+- 12
+----
+Unidades: 5 − 2 = 3
+Dezenas: 4 − 1 = 3
+Resposta: R$ 33
+Prova real: 33 + 12 = 45 ✓`},
+{q:'Você tinha R$ 72 e gastou R$ 38. Quanto sobrou?',a:[[34]],s:`Unidades: 2 − 8? Não dá. Peço emprestado → 12 − 8 = 4
+Dezenas: o 7 virou 6 → 6 − 3 = 3
+Resposta: R$ 34
+Prova real: 34 + 38 = 72 ✓`},
+{q:'Você tinha R$ 305 e pagou uma conta de R$ 148. Quanto sobrou?',a:[[157]],s:`Dezenas são 0: não dá para emprestar delas.
+Pego 1 centena → o 3 vira 2 e o 0 vira 10
+As dezenas emprestam 1 → o 10 vira 9 e o 5 vira 15
+Unidades: 15 − 8 = 7
+Dezenas: 9 − 4 = 5
+Centenas: 2 − 1 = 1
+Resposta: R$ 157
+Prova real: 157 + 148 = 305 ✓`}],
+p:'Subtrair é tirar ou comparar: comece pela direita, peça emprestado 1 da coluna vizinha (vale 10) e confira somando.'},
+{id:'d3',n:3,w:'SEMANA 1',t:'Multiplicação',e:'✖️',
+ponte:'Você compra 4 pacotes de biscoito de R$ 6. Dá para somar 6 + 6 + 6 + 6 = 24, mas multiplicar é mais rápido: 4 × 6 = 24.',
+c:[
+{t:'Soma rápida',l:'BÁSICO',q:'4 × 6 é o mesmo que:',o:['6 + 6 + 6 + 6','4 + 6','6 − 4'],r:'Multiplicar é somar o mesmo valor várias vezes. A ordem não importa: 3 × 5 = 5 × 3.',s:`R$ 18 × 4
+  18
+×  4
+----
+Unidades: 4 × 8 = 32 → escrevo 2, vai 3
+Dezenas: 4 × 1 = 4, mais 3 = 7
+Resposta: R$ 72`,a:'Multiplicar é somar o mesmo valor várias vezes, só que rápido.',v:[['×','vezes'],['tabuada','multiplicações prontas']]},
+{t:'Vezes 10, 100 e 1000',l:'BÁSICO',q:'12 × 100 = ?',o:['1.200','120','12.000'],r:'É só acrescentar zeros no final: × 10 um zero, × 100 dois zeros, × 1000 três zeros.',s:`7 × 10 = 70
+7 × 100 = 700
+7 × 1000 = 7.000
+12 caixas de R$ 100: 12 × 100 = R$ 1.200`,a:'Para multiplicar por dez, cem ou mil, acrescente zeros.',v:[['zeros','acrescentar no final']]}],
+x:[
+{q:'Você comprou 5 pães de R$ 3 cada. Quanto pagou?',a:[[15]],s:`5 × 3 = 3 + 3 + 3 + 3 + 3 = 15
+ou 3 × 5 = 5 + 5 + 5 = 15
+Resposta: R$ 15`},
+{q:'6 caixas de ovos de R$ 14 cada. Quanto no total?',a:[[84]],s:`  14
+×  6
+----
+Unidades: 6 × 4 = 24 → escrevo 4, vai 2
+Dezenas: 6 × 1 = 6, mais 2 = 8
+Resposta: R$ 84`},
+{q:'7 camisetas de R$ 135 cada. Quanto no total?',a:[[945]],s:`  135
+×   7
+-----
+Unidades: 7 × 5 = 35 → escrevo 5, vai 3
+Dezenas: 7 × 3 = 21 + 3 = 24 → escrevo 4, vai 2
+Centenas: 7 × 1 = 7 + 2 = 9
+Resposta: R$ 945
+Prova real: 945 ÷ 135 = 7 ✓`}],
+p:'Multiplicar é somar o mesmo valor várias vezes, rápido. Para × 10, × 100 e × 1000, acrescente zeros.'},
+{id:'d4',n:4,w:'SEMANA 1',t:'Divisão',e:'➗',
+ponte:'Você e mais 2 amigos dividem uma conta de R$ 60. Cada um paga quanto? Repartir em partes iguais é dividir, o caminho inverso da multiplicação.',
+c:[
+{t:'Repartir em partes iguais',l:'BÁSICO',q:'R$ 60 ÷ 3 amigos = ?',o:['R$ 20','R$ 30','R$ 180'],r:'Veja quantas vezes o número cabe. Prova real: multiplique o resultado pelo número que dividiu.',s:`R$ 96 ÷ 4
+4 cabe no 9: 2 vezes (4 × 2 = 8), sobra 1
+O 1 desce junto com o 6 → 16
+4 cabe no 16: 4 vezes (4 × 4 = 16), sobra 0
+Resposta: R$ 24 cada
+Prova real: 24 × 4 = 96 ✓`,a:'Dividir é repartir em partes iguais. Sessenta dividido por três dá vinte.',v:[['÷','repartir'],['prova real','multiplicar o resultado']]},
+{t:'Divisão com resto',l:'BÁSICO',q:'O resto da divisão é sempre:',o:['Menor que quem divide','Maior que quem divide','Igual a zero'],r:'O resto é o que sobra quando não dá para repartir igualmente.',s:`17 balas ÷ 5 crianças
+5 × 3 = 15 (cabe), 5 × 4 = 20 (passou)
+Cada uma recebe 3
+Sobram 17 − 15 = 2 (resto)
+Prova real: (3 × 5) + 2 = 17 ✓`,a:'O resto é sempre menor que o número pelo qual você divide.',v:[['resto','o que sobra']]},
+{t:'Dividir por 10 e 100',l:'BÁSICO',q:'700 ÷ 100 = ?',o:['7','70','7.000'],r:'É o contrário de multiplicar: tire zeros do final.',s:`700 ÷ 10 = 70 (tira 1 zero)
+700 ÷ 100 = 7 (tira 2 zeros)
+5.000 ÷ 100 = 50`,a:'Para dividir por dez ou cem, tire zeros do final.',v:[['tirar zeros','dividir por 10, 100…']]}],
+x:[
+{q:'4 pessoas dividem uma pizza de R$ 48. Quanto cada uma paga?',a:[[12]],s:`48 ÷ 4
+Dezenas: 4 ÷ 4 = 1
+Unidades: 8 ÷ 4 = 2
+Resposta: R$ 12 cada
+Prova real: 12 × 4 = 48 ✓`},
+{q:'23 figurinhas para 4 amigos. Quantas cada um recebe e quantas sobram? (ex.: 5 e 2)',a:[[5,3]],s:`4 × 5 = 20 (cabe); 4 × 6 = 24 (passou)
+Cada um recebe 5
+Sobram 23 − 20 = 3
+Prova real: (5 × 4) + 3 = 23 ✓`},
+{q:'R$ 156 divididos entre 6 sobrinhos. Quanto cada um recebe?',a:[[26]],s:`6 cabe no 1? Não → pego 15
+6 cabe no 15: 2 vezes (12), sobra 3
+O 3 desce com o 6 → 36
+6 cabe no 36: 6 vezes, sobra 0
+Resposta: R$ 26
+Prova real: 26 × 6 = 156 ✓`}],
+p:'Dividir é repartir igualmente: veja quantas vezes cabe, o resto é menor que quem divide, e confira multiplicando.'},
+{id:'d5',n:5,w:'SEMANA 1',t:'Negativos e Ordem das Contas',e:'🔁',
+ponte:'Você tem R$ 20 e paga R$ 30 no cartão: seu saldo fica −R$ 10 (você deve 10). E se comprar 2 arroz de R$ 5 e 1 feijão de R$ 3? Faz 2 × 5 = 10 e depois + 3 = 13: multiplicação primeiro.',
+c:[
+{t:'Números negativos',l:'BÁSICO',q:'20 − 30 = ?',o:['−10','10','50'],r:'Número negativo é dever ou estar abaixo de zero. Na linha: −3 −2 −1 0 1 2 3, quanto mais à esquerda, menor.',s:`20 − 30
+Uso os 20 que tenho: 20 − 20 = 0
+Ainda faltam 10 para pagar
+Resposta: −10 (devo R$ 10)
+Temperatura: 3 − 5 → desço 3 até o 0, faltam 2 → −2 °C`,a:'Número negativo é dever, ou estar abaixo de zero.',v:[['negativo','dever / abaixo de zero'],['saldo','o que sobra ou falta na conta']]},
+{t:'Qual conta fazer primeiro?',l:'BÁSICO',q:'4 + 3 × 2 = ?',o:['10','14','24'],r:'Ordem: 1º parênteses, 2º multiplicação e divisão, 3º soma e subtração.',s:`4 + 3 × 2
+Multiplicação primeiro: 3 × 2 = 6
+Depois a soma: 4 + 6 = 10
+Com parênteses: (4 + 3) × 2
+Parênteses: 4 + 3 = 7
+Depois: 7 × 2 = 14`,a:'Primeiro parênteses, depois multiplicação e divisão, por último soma e subtração.',v:[['parênteses','mandam em tudo']]}],
+x:[
+{q:'Você tem R$ 15 e paga uma conta de R$ 25. Qual o seu saldo?',a:[[-10]],s:`15 − 25
+Uso o que tenho: 15 − 15 = 0
+Faltam: 25 − 15 = 10
+Resposta: −10
+Prova real: −10 + 25 = 15 ✓`},
+{q:'Resolva: 5 + 4 × 3',a:[[17]],s:`5 + 4 × 3
+5 + 12   ← multiplicação primeiro
+17       ← soma por último`},
+{q:'Resolva: (10 − 4) × 3 − 20',a:[[-2]],s:`(10 − 4) × 3 − 20
+6 × 3 − 20   ← parênteses
+18 − 20      ← multiplicação
+−2           ← subtração (uso os 18, faltam 2)`}],
+p:'Negativo é dever. Nas contas misturadas: parênteses, depois × e ÷, por último + e −.'},
+{id:'d6',n:6,w:'SEMANA 2',t:'O que são Frações',e:'🍕',
+ponte:'Uma pizza veio cortada em 8 fatias iguais e você comeu 3. Que parte comeu? 3 de 8, que se escreve 3/8.',
+c:[
+{t:'Numerador e denominador',l:'BÁSICO',q:'Em 3/8, o 8 (denominador) diz:',o:['em quantas partes o todo foi dividido','quantas partes eu peguei','o preço da pizza'],r:'Denominador (embaixo): em quantos pedaços iguais o inteiro foi cortado. Numerador (em cima): quantos pedaços considero.',s:`Chocolate de 10 quadradinhos, comi 4 → 4/10
+1/2 = metade · 1/3 = um terço · 1/4 = um quarto
+1/4 de R$ 100:
+100 ÷ 4 = 25 (uma parte)
+Resposta: R$ 25`,a:'Em três oitavos, o oito diz em quantas partes o inteiro foi dividido.',v:[['numerador','quantas partes peguei'],['denominador','em quantas partes dividi']]},
+{t:'Frações equivalentes',l:'BÁSICO',q:'1/2 é equivalente a:',o:['2/4','2/3','1/3'],r:'Multiplique ou divida em cima e embaixo pelo mesmo número: a quantidade é a mesma.',s:`Multiplicar: 1/2 → (1×2)/(2×2) = 2/4 = 4/8
+Simplificar: 3/12 → (3÷3)/(12÷3) = 1/4
+Conferindo: 1/4 de 12 = 12 ÷ 4 = 3 ✓`,a:'Meio é equivalente a dois quartos.',v:[['simplificar','dividir em cima e embaixo pelo mesmo número']]}],
+x:[
+{q:'Pizza de 6 fatias, você comeu 2. Escreva a fração e simplifique.',a:[[1,3]],s:`Comi 2 de 6 → 2/6
+Divido por 2 em cima e embaixo:
+2 ÷ 2 = 1 e 6 ÷ 2 = 3
+Resposta: 1/3`},
+{q:'Barra de 12 quadradinhos, você comeu 3. Simplifique a fração.',a:[[1,4]],s:`3/12
+O número que divide 3 e 12 é o 3
+3 ÷ 3 = 1 e 12 ÷ 3 = 4
+Resposta: 1/4`},
+{q:'Quanto é 1/5 de R$ 80?',a:[[16]],s:`80 ÷ 5 = 16 (uma parte)
+Pego 1 parte → R$ 16
+Conferindo: 5 × 16 = 80 ✓`},
+{q:'Complete: 2/3 = ?/12',a:[[8],[8,12]],s:`O 3 virou 12: × 4
+Faço o mesmo em cima: 2 × 4 = 8
+Resposta: 8/12
+Conferindo: 8 ÷ 4 = 2 e 12 ÷ 4 = 3 → 2/3 ✓`}],
+p:'Fração é parte de um todo: embaixo, em quantos pedaços dividi; em cima, quantos peguei. Multiplique ou divida os dois lados pelo mesmo número.'},
+{id:'d7',n:7,w:'SEMANA 2',t:'Contas Básicas com Frações',e:'🧮',
+ponte:'Você comeu 2 fatias de uma pizza de 8 no almoço e mais 3 à noite. Quanto comeu? Juntou pedaços do mesmo tamanho: 2/8 + 3/8.',
+c:[
+{t:'Denominadores iguais',l:'BÁSICO',q:'2/8 + 3/8 = ?',o:['5/8','5/16','6/8'],r:'Pedaços do mesmo tamanho: some só os numeradores e mantenha o denominador. Nunca some os denominadores.',s:`2/8 + 3/8
+Conto: 2 + 3 = 5 · denominador continua 8
+Resposta: 5/8
+5/8 − 2/8 = 3/8  (5 − 2 = 3)`,a:'Quando os denominadores são iguais, some só os de cima e mantenha o de baixo.',v:[['mesmo denominador','pedaços do mesmo tamanho']]},
+{t:'Denominadores diferentes',l:'BÁSICO',q:'Para somar 1/2 + 1/4, devo:',o:['transformar em frações com o mesmo denominador','somar os denominadores','somar só os de cima'],r:'Não dá para juntar fatias de tamanhos diferentes. Procure um número que esteja na tabuada dos dois denominadores.',s:`1/2 + 1/4
+1/2 = 2/4 (× 2 em cima e embaixo)
+2/4 + 1/4 = 3/4
+1/3 + 1/2
+Tabuada do 3: 3, 6, 9 · do 2: 2, 4, 6 → uso 6
+1/3 = 2/6 · 1/2 = 3/6
+2/6 + 3/6 = 5/6`,a:'Com denominadores diferentes, transforme em frações equivalentes com um denominador comum.',v:[['denominador comum','número na tabuada dos dois']]}],
+x:[
+{q:'Pizza de 6 fatias: você comeu 1 e seu amigo 3. Quanto comeram juntos? (1/6 + 3/6)',a:[[4,6],[2,3]],s:`1/6 + 3/6 = (1 + 3)/6 = 4/6
+Simplificando: 4 ÷ 2 = 2 e 6 ÷ 2 = 3
+Resposta: 4/6 ou 2/3`},
+{q:'Resolva: 1/2 + 1/4',a:[[3,4]],s:`1/2 + 1/4
+2/4 + 1/4   ← 1/2 virou 2/4
+3/4         ← somo os de cima, mantenho o 4
+Na pizza: 4/8 + 2/8 = 6/8 = 3/4 ✓`},
+{q:'Resolva: 2/3 − 1/6 (simplifique)',a:[[1,2],[3,6]],s:`2/3 − 1/6
+4/6 − 1/6   ← 2/3 virou 4/6 (× 2)
+3/6         ← 4 − 1 = 3
+1/2         ← divido por 3
+Resposta: 1/2`},
+{q:'Resolva: 1/3 + 1/2',a:[[5,6]],s:`Denominador comum: 6
+1/3 = 2/6 (× 2) · 1/2 = 3/6 (× 3)
+2/6 + 3/6 = 5/6
+Resposta: 5/6`}],
+p:'Para somar ou subtrair frações, os pedaços precisam ter o mesmo tamanho. Nunca some os denominadores!'}
+];
+
+const story=`Maria foi ao mercado. Comprou 2 pacotes de arroz de 5 reais cada e 1 feijão de 3 reais. Pagou com uma nota de 20 reais. Em casa, pediu uma pizza de 8 fatias e comeu 3 fatias.`;
+const storyQ=[
+{q:'Quanto Maria gastou no mercado? (2 × 5 + 3)',a:[[13]],s:'2 × 5 = 10 (multiplicação primeiro)\n10 + 3 = 13\nResposta: R$ 13'},
+{q:'Qual foi o troco da nota de R$ 20?',a:[[7]],s:'20 − 13 = ?\nUnidades: 0 − 3? Não dá → 10 − 3 = 7\nDezenas: 2 virou 1 → 1 − 1 = 0\nResposta: R$ 7\nProva real: 7 + 13 = 20 ✓'},
+{q:'Que fração da pizza Maria comeu?',a:[[3,8]],s:'Comeu 3 de 8 fatias\nNumerador = 3 · denominador = 8\nResposta: 3/8'}
+];
+const baseQuestions=[
+{q:'28 + 19 = ?',a:['47','37','46','57'],c:0,e:'Unidades: 8 + 9 = 17 → 7, vai 1. Dezenas: 2 + 1 + 1 = 4. Resposta 47.'},
+{q:'72 − 38 = ?',a:['34','44','46','36'],c:0,e:'Unidades: 12 − 8 = 4 (pedi emprestado). Dezenas: 6 − 3 = 3. Resposta 34.'},
+{q:'6 × 14 = ?',a:['84','64','74','80'],c:0,e:'6 × 4 = 24 → 4, vai 2. 6 × 1 = 6 + 2 = 8. Resposta 84.'},
+{q:'156 ÷ 6 = ?',a:['26','16','36','24'],c:0,e:'15 ÷ 6 = 2 (sobra 3). 36 ÷ 6 = 6. Resposta 26.'},
+{q:'23 ÷ 4 dá quanto e sobra quanto?',a:['5, resto 3','6, resto 1','5, resto 4','4, resto 7'],c:0,e:'4 × 5 = 20 e 23 − 20 = 3. O resto (3) é menor que 4.'},
+{q:'5 + 4 × 3 = ?',a:['17','27','12','60'],c:0,e:'Multiplicação primeiro: 4 × 3 = 12. Depois 5 + 12 = 17.'},
+{q:'15 − 25 = ?',a:['−10','10','−40','40'],c:0,e:'15 − 15 = 0 e faltam 10. Saldo −10.'},
+{q:'Simplificando 2/6 temos:',a:['1/3','1/2','2/3','3/6'],c:0,e:'2 ÷ 2 = 1 e 6 ÷ 2 = 3 → 1/3.'},
+{q:'1/2 + 1/4 = ?',a:['3/4','2/6','1/6','2/4'],c:0,e:'1/2 = 2/4. Depois 2/4 + 1/4 = 3/4.'},
+{q:'2/3 − 1/6 = ?',a:['1/2','1/3','1/6','2/3'],c:0,e:'2/3 = 4/6. 4/6 − 1/6 = 3/6 = 1/2.'}
+];
+
+/* ---------- helpers ---------- */
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const audioBtn=p=>`<div class="example-audio"><button class="audio-btn" data-phrase="${esc(p)}">🔊 Ouvir</button></div>`;
+function setFeedback(el,ok,t){el.className='feedback '+(ok?'correct':'wrong');el.textContent=(ok?'🟢 ':'🔴 ')+t}
+function tok(s){return (s.replace(/−/g,'-').replace(/-\s+(?=\d)/g,'-').match(/-?\d+/g)||[]).map(Number)}
+function matches(v,ans){const t=tok(v);return ans.some(e=>e.length<=t.length&&e.every((x,i)=>x===t[t.length-e.length+i]))}
+
+/* ---------- build ---------- */
+const SECTIONS=['objetivos',...D.map(d=>d.id),'ouvir','quiz'];
+const state={},dayCount={};
+SECTIONS.forEach(s=>state[s]=false);
+$('navInner').innerHTML=[['objetivos','Objetivos'],...D.map(d=>[d.id,'Dia '+d.n]),['ouvir','Ouvir'],['quiz','Quiz']].map(([id,l])=>`<a href="#${id}" data-section="${id}">${l}</a>`).join('');
+
+function exHTML(d,x,i,pre){
+  return `<div class="exercise" data-ex="${pre}${i}"><h3>Exercício ${i+1}</h3><p>${x.q}</p>
+<input type="text" placeholder="Digite sua resposta" aria-label="Resposta do exercício ${i+1}">
+<div class="btn-row"><button class="secondary" data-check>Verificar</button><button class="light" data-show>📖 Ver passo a passo</button></div>
+<div class="feedback"></div><div class="steps hidden">${esc(x.s)}</div></div>`;
+}
+$('days').innerHTML=D.map(d=>{
+  const cs=d.c.map((c,ci)=>{
+    const opts=shuffle(c.o.map((t,k)=>({t,ok:k===0})));
+    return `<div class="concept-card"><div class="concept-header"><span class="concept-title">✅ ${c.t}</span><span class="concept-level">${c.l}</span></div>
+<div class="concept-question">❓ ${c.q}</div>
+<div class="exercise" id="${d.id}c${ci}">${opts.map(o=>`<button class="option" data-ok="${o.ok}">${o.t}</button>`).join('')}<div class="feedback"></div></div>
+<div class="concept-answer">✅ ${c.r}</div>
+<div class="concept-example"><strong>Passo a passo:</strong><div class="steps">${esc(c.s)}</div></div>
+${audioBtn(c.a)}
+<div class="rq-vocab"><strong>📚 Vocabulário:</strong> ${c.v.map(v=>`<span class="vocab-audio" data-phrase="${esc(v[0]+', '+v[1])}">🔊 ${v[0]} → ${v[1]}</span>`).join('')}</div></div>`}).join('');
+  return `<section class="card" id="${d.id}"><span class="badge">${d.w} • DIA ${d.n}</span>
+<h2>${d.e} Dia ${d.n}: ${d.t}</h2>
+<div class="example"><div class="en">🌉 A ponte com o dia a dia</div><div>${d.ponte}</div>${audioBtn(d.ponte)}</div>
+${cs}
+<h3>✏️ Prática guiada</h3>
+${d.x.map((x,i)=>exHTML(d,x,i,d.id+'x')).join('')}
+<div class="tip"><strong>🧠 Resumo de bolso:</strong> ${d.p}${audioBtn(d.p)}</div>
+<div class="exercise" style="margin-top:14px"><strong>🗣️ Explique em voz alta</strong><p class="small">Conte com suas palavras como funciona o Dia ${d.n}, como se ensinasse um amigo.</p>
+<textarea placeholder="Se quiser, escreva aqui sua explicação..."></textarea><button class="light" data-practiced="${d.id}">✅ Eu pratiquei isso</button></div>
+</section>`}).join('');
+
+/* story exercises */
+$('storyEx').insertAdjacentHTML('beforeend',storyQ.map((x,i)=>exHTML(null,x,i,'sx')).join(''));
+$('storyText').textContent=story;
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const ab=e.target.closest('.audio-btn,.vocab-audio');
+  if(ab){speak(ab.dataset.phrase,ab);return}
+  const opt=e.target.closest('.concept-card .option');
+  if(opt){
+    const box=opt.parentElement,all=box.querySelectorAll('.option');
+    if([...all].some(o=>o.disabled))return;
+    const ok=opt.dataset.ok==='true';
+    all.forEach(o=>{o.disabled=true;if(o.dataset.ok==='true')o.classList.add('correct')});
+    if(!ok)opt.classList.add('wrong');
+    setFeedback(box.querySelector('.feedback'),ok,ok?'Correto!':'Quase — a opção destacada é a correta.');
+    return;
+  }
+  const chk=e.target.closest('[data-check]');
+  if(chk){
+    const ex=chk.closest('[data-ex]'),key=ex.dataset.ex;
+    const list=key.startsWith('sx')?storyQ:D.find(d=>key.startsWith(d.id+'x')).x;
+    const x=list[+key.slice(key.lastIndexOf('x')+1)];
+    const v=ex.querySelector('input').value;
+    if(!tok(v).length){setFeedback(ex.querySelector('.feedback'),false,'Digite sua resposta primeiro.');return}
+    const ok=matches(v,x.a);
+    setFeedback(ex.querySelector('.feedback'),ok,ok?'Correto! Confira o passo a passo abaixo.':'Ainda não — veja o passo a passo abaixo e tente de novo.');
+    ex.querySelector('.steps').classList.remove('hidden');
+    track(key);return;
+  }
+  const sh=e.target.closest('[data-show]');
+  if(sh){sh.closest('[data-ex]').querySelector('.steps').classList.toggle('hidden');return}
+  const pr=e.target.closest('[data-practiced]');
+  if(pr){markDone(pr.dataset.practiced);pr.textContent='✅ Praticado!'}
+});
+function track(key){
+  const sec=key.startsWith('sx')?'ouvir':key.split('x')[0];
+  const total=sec==='ouvir'?storyQ.length:D.find(d=>d.id===sec).x.length;
+  (dayCount[sec]=dayCount[sec]||new Set()).add(key);
+  if(dayCount[sec].size>=total)markDone(sec);
+}
+function markDone(id){
+  if(state[id])return;state[id]=true;
+  const l=document.querySelector(`nav a[data-section="${id}"]`);if(l)l.classList.add('done');
+  const pct=Math.round(SECTIONS.filter(s=>state[s]).length/SECTIONS.length*100);
+  $('globalProgress').style.width=pct+'%';$('progressLabel').textContent=pct;
+}
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting&&en.target.id==='objetivos')markDone('objetivos')}),{threshold:.2});
+io.observe($('objetivos'));
+
+/* ---------- audio ---------- */
+function speak(text,btn){
+  if(!window.speechSynthesis||!text)return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);u.lang='pt-BR';u.rate=.9;
+  const v=speechSynthesis.getVoices().find(v=>v.lang.replace('_','-').startsWith('pt'));if(v)u.voice=v;
+  if(btn){btn.classList.add('playing');u.onend=u.onerror=()=>btn.classList.remove('playing')}
+  speechSynthesis.speak(u);
+}
+function speakStory(){speak(story)}
+function toggleTranscript(){const t=$('transcript');t.style.display=t.style.display==='block'?'none':'block'}
+
+/* ---------- quiz ---------- */
+let questions=[],quizScore=0,answered=0;
+function renderQuiz(){
+  questions=shuffle(baseQuestions).map(q=>{const p=shuffle(q.a.map((t,i)=>({t,ok:i===q.c})));return{q:q.q,a:p.map(x=>x.t),c:p.findIndex(x=>x.ok),e:q.e}});
+  const c=$('quizContainer');c.innerHTML='';
+  questions.forEach((it,i)=>{
+    const box=document.createElement('div');box.className='exercise';
+    box.innerHTML=`<h3>Questão ${i+1}</h3><p><strong>${it.q}</strong></p>`;
+    it.a.forEach((ans,j)=>{const b=document.createElement('button');b.className='option';b.textContent=String.fromCharCode(65+j)+') '+ans;b.onclick=()=>answerQuiz(i,j,box);box.appendChild(b)});
+    const f=document.createElement('div');f.className='feedback';f.id='qfb'+i;box.appendChild(f);c.appendChild(box);
+  });
+  updateScore();
+}
+function answerQuiz(i,j,box){
+  const bs=box.querySelectorAll('.option');if([...bs].some(b=>b.disabled))return;
+  bs.forEach(b=>b.disabled=true);
+  const ok=j===questions[i].c;bs[j].classList.add(ok?'correct':'wrong');if(!ok)bs[questions[i].c].classList.add('correct');
+  if(ok)quizScore++;answered++;
+  const fb=$('qfb'+i);fb.className='feedback '+(ok?'correct':'wrong');fb.textContent=(ok?'🟢 Correto! ':'🔴 Quase. ')+questions[i].e;
+  updateScore();if(answered===10)markDone('quiz');
+}
+function updateScore(){
+  $('score').textContent=quizScore+' / 10';const m=$('scoreMessage');
+  if(!answered)m.textContent='Complete o quiz para ver seu resultado.';
+  else if(answered<10)m.textContent='Continue! '+answered+' de 10 respondidas.';
+  else if(quizScore===10)m.textContent='🏆 Perfeito! Você dominou os Dias 1 a 7!';
+  else if(quizScore>=8)m.textContent='👏 Muito bem! Reveja as que errou.';
+  else if(quizScore>=6)m.textContent='👍 Bom começo! Revise os dias e tente de novo.';
+  else m.textContent='📚 Continue praticando. Revise a aula e reinicie o quiz.';
+}
+function restartQuiz(){quizScore=0;answered=0;renderQuiz();$('quiz').scrollIntoView({behavior:'smooth'})}
+renderQuiz();
+</script>
+</body>
+</html>
