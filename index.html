@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EnglishVClass Hub — Interactive Learning</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f7f9;
+      color: #1e293b;
+      margin: 0;
+      padding: 40px 20px;
+      display: flex;
+      justify-content: center;
+    }
+    .container {
+      max-width: 720px;
+      width: 100%;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    h1 {
+      color: #0f172a;
+      margin-bottom: 8px;
+      font-size: 2rem;
+    }
+    p.subtitle {
+      color: #475569;
+      font-size: 1.05rem;
+      margin: 0;
+    }
+    .category {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    .category h2 {
+      margin-top: 0;
+      font-size: 1.25rem;
+      color: #2563eb;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 10px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    a.card {
+      display: block;
+      padding: 16px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #0f172a;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    a.card:hover {
+      background: #eff6ff;
+      border-color: #2563eb;
+      transform: translateY(-2px);
+    }
+    a.card span {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: #64748b;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>EnglishVClass Hub</h1>
+      <p class="subtitle">Interactive Quizzes, Flashcards & Business/Academic English Resources</p>
+    </header>
+
+    <!-- CATEGORIA 1: GRAMÁTICA -->
+    <div class="category">
+      <h2>📘 Grammar & Speaking Structure</h2>
+      <div class="grid">
+        <a class="card" href="./grammar/fundamentals/">
+          Grammar Fundamentals
+          <span>Interactive Quiz & Practice</span>
+        </a>
+        <a class="card" href="./grammar/reasons-extended-answers/">
+          Reasons & Extended Answers
+          <span>Interactive Quiz & Practice</span>
+        </a>
+        <a class="card" href="./grammar/personal-pronouns/">
+          Personal Pronouns
+          <span>Interactive Quiz & Practice</span>
+        </a>
+        <a class="card" href="./grammar/indefinite-pronouns/">
+          Indefinite Pronouns
+          <span>Interactive Quiz & Practice</span>
+        </a>
+        <a class="card" href="./grammar/sequence-words/">
+          Sequence Words
+          <span>Interactive Quiz & Practice</span>
+        </a>
+        </a>
+        <a class="card" href="./grammar/descriptions/">
+          Descriptions & Text Production
+          <span>Interactive Quiz & Practice</span>
+        </a>
+        <a class="card" href="./grammar/negative-forms/">
+          Negative Forms in English
+          <span>Interactive Quiz & Practice</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- CATEGORIA 2: ENTREVISTAS E INGLÊS PARA TI -->
+    <div class="category">
+      <h2>💼 Job Interview & IT English</h2>
+      <div class="grid">
+        <a class="card" href="./job-interview/information-systems-a1-b2/">
+          Information Systems (A2–B2)
+          <span>Job Interview & Technical English Quiz</span>
+        </a>
+        <a class="card" href="./job-interview/information-systems-a1-C1/">
+          Information Systems (A2–C1)
+          <span>Job Interview & Technical English Quiz</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- CATEGORIA 3: LISTENING -->
+    <div class="category">
+      <h2>🎧 Listening Comprehension & Audio Practice</h2>
+      <div class="grid">
+        <!-- TROQUE "audio-practice" ABAIXO PELO NOME EXATO DA SUBPASTA QUE VOCÊ CRIOU DENTRO DE listening/ -->
+        <a class="card" href="./listening/checking-into-a-hotel/">
+          Checking Into a Hotel
+          <span>Interactive Audio Practice</span>
+        </a>
+        <a class="card" href="./listening/what-do-they-want-to-buy/">
+          What do They Want to Buy
+          <span>Interactive Audio Practice</span>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
